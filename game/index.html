@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a card duel of four suits</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="table">
+    <!-- opponent row -->
+    <header id="enemy-bar" class="hero-bar enemy">
+      <div class="portrait" id="enemy-portrait" title="Vesper, the Lantern Thief">
+        <span class="face">🦉</span>
+        <span class="hero-name">VESPER<small>the Lantern Thief</small></span>
+      </div>
+      <div class="hero-stats">
+        <span class="hp" id="enemy-hp">♥ 24</span>
+        <span class="shield" id="enemy-shield">🛡 0</span>
+        <span class="energy" id="enemy-energy">◆◆◆</span>
+        <span class="deckcount" id="enemy-deck">🂠 31</span>
+      </div>
+      <div id="enemy-hand" class="hand enemy-hand"></div>
+      <div id="intent" class="intent">👁 Intent: Vesper is watching…</div>
+    </header>
+
+    <!-- battlefield -->
+    <main id="board">
+      <div class="lane-labels"><span>◀ LEFT LANE</span><span>CENTRE LANE</span><span>RIGHT LANE ▶</span></div>
+      <div id="enemy-board" class="board-row"></div>
+      <div id="midline">
+        <span id="round-banner">ROUND 1</span>
+        <span id="combo-meter" title="Play two cards of one suit in a turn to trigger its Resonance"></span>
+        <span id="turn-banner">Your turn</span>
+      </div>
+      <div id="player-board" class="board-row"></div>
+    </main>
+
+    <!-- player row -->
+    <footer id="player-bar" class="hero-bar player">
+      <div class="portrait" id="player-portrait" title="You, Keeper of the Ember Lantern">
+        <span class="face">🧑‍🚀</span>
+        <span class="hero-name">YOU<small>Keeper of the Ember Lantern</small></span>
+      </div>
+      <div class="hero-stats">
+        <span class="hp" id="player-hp">♥ 24</span>
+        <span class="shield" id="player-shield">🛡 0</span>
+        <span class="energy" id="player-energy">◆◆◆</span>
+        <span class="deckcount" id="player-deck">🂠 31</span>
+      </div>
+      <div id="player-hand" class="hand player-hand"></div>
+      <div id="controls">
+        <button id="end-turn" type="button">END TURN ⏭<small>Space</small></button>
+        <button id="mute" type="button" title="Toggle sound">🔊</button>
+        <button id="help-btn" type="button" title="How to play">?</button>
+      </div>
+    </footer>
+
+    <aside id="log" aria-live="polite"></aside>
+    <div id="toast"></div>
+    <div id="fx-layer"></div>
+
+    <!-- title screen -->
+    <section id="title-screen" class="overlay">
+      <div class="title-inner">
+        <div class="title-suits"><span class="ts ember">▲</span><span class="ts tide">●</span><span class="ts thorn">◆</span><span class="ts moon">☾</span></div>
+        <h1>EMBERFALL<br><em>DUEL</em></h1>
+        <p class="tagline">Vesper stole the last lantern of the valley.<br>Win it back — one hand of cards at a time.</p>
+        <div id="title-fan"></div>
+        <div class="difficulty" role="radiogroup" aria-label="Difficulty">
+          <button type="button" data-diff="story">🌱 Story<small>Vesper 20 ♥</small></button>
+          <button type="button" data-diff="standard" class="chosen">⚔ Standard<small>Vesper 24 ♥</small></button>
+          <button type="button" data-diff="brutal">💀 Brutal<small>Vesper 30 ♥, sharper</small></button>
+        </div>
+        <button id="start-btn" type="button">▶ &nbsp;START THE DUEL</button>
+        <div class="howto">
+          <p><b>How to play.</b> Spend <b class="c-energy">◆ energy</b> to play cards into 3 lanes. Creatures attack the creature opposite them — or Vesper herself if that lane is empty. <b>🛡 Guard</b> creatures must be attacked first. <b>⚡ Swift</b> attacks at once, <b>🌵 Thorns</b> bites back, <b>🩸 Drain</b> heals you.</p>
+          <p><b>Resonance:</b> play two cards of one suit in a turn — <span class="c-ember">▲ Ember burns</span>, <span class="c-tide">● Tide heals</span>, <span class="c-thorn">◆ Thorn shields</span>, <span class="c-moon">☾ Moon draws</span>. Read Vesper's <b>👁 Intent</b> and counter it. First lantern to 0 ♥ goes dark.</p>
+          <p class="keys">Mouse: click a card, then a lane or target · Keys: <kbd>1</kbd>–<kbd>8</kbd> select · <kbd>Enter</kbd> play · <kbd>Space</kbd> end turn · <kbd>R</kbd> restart</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- end screen -->
+    <section id="end-screen" class="overlay hidden">
+      <div class="end-inner">
+        <div id="end-glyph">🏮</div>
+        <h1 id="end-title">THE LANTERN IS YOURS</h1>
+        <p id="end-text"></p>
+        <div id="end-stats"></div>
+        <button id="again-btn" type="button">↻ &nbsp;DUEL AGAIN</button>
+      </div>
+    </section>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
